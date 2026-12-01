@@ -32,6 +32,12 @@ docker run -d \
   -v "${CONFIG_FILE}:/App/dab-config.json:ro" \
   "${IMAGE_NAME}"
 
+# Connect to neogen_backend if it exists so neogen-app-1 can resolve dab-mcp-server
+if docker network inspect neogen_backend >/dev/null 2>&1; then
+  docker network connect neogen_backend "${CONTAINER_NAME}"
+  echo "Connected ${CONTAINER_NAME} to neogen_backend network."
+fi
+
 echo "DAB MCP Server is running!"
 echo "  MCP endpoint : http://127.0.0.1:5000/mcp"
 echo "  Health check : http://127.0.0.1:5000/health"
