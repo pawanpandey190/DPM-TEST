@@ -21,6 +21,9 @@
     "mcp": {
       "enabled": true,
       "path": "/mcp",
+      "allowed-hosts": [
+        "dab-mcp-server"
+      ],
       "dml-tools": {
         "describe-entities": true,
         "read-records": true,
