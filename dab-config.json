@@ -21,6 +21,7 @@
     "mcp": {
       "enabled": true,
       "path": "/mcp",
+      "description": "Manufacturing Data Warehouse for Production, Loss, Rejection, and Packing KPIs. Divisions: TRBJ (Parts: Cone, Cup) and Roller (Part: Roller). Shifts: Shift A, Shift B, Shift C.",
       "allowed-hosts": [
         "dab-mcp-server"
       ],
@@ -45,5 +46,70 @@
       "mode": "development"
     }
   },
-  "entities": {}
+  "entities": {
+    "DWH_PRODUCTION_REPORT": {
+      "description": "Stores planned and actual production quantities by Division (TRBJ, Roller), Area, Line, Job, Part (Cone, Cup, Roller), Shift (Shift A, Shift B, Shift C), and Shift Date.",
+      "source": {
+        "object": "dbo.DWH_PRODUCTION_REPORT",
+        "type": "table"
+      },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [{ "action": "read" }]
+        }
+      ]
+    },
+    "DWH_LOSS_REPORT": {
+      "description": "Stores machine loss/downtime information including Division, Area, Line, Machine, Part, LossType -> L1Loss -> L2Loss hierarchy, LossTime duration, Corrective Action, Remarks, Start Time, End Time, Shift, and Shift Date.",
+      "source": {
+        "object": "dbo.DWH_LOSS_REPORT",
+        "type": "table"
+      },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [{ "action": "read" }]
+        }
+      ]
+    },
+    "DWH_REJECTION_REPORT": {
+      "description": "Stores rejected production quantities by Area, MachineName, Job, Part, Category, Shift, Shift Date, and TotalQuantity.",
+      "source": {
+        "object": "dbo.DWH_REJECTION_REPORT",
+        "type": "table"
+      },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [{ "action": "read" }]
+        }
+      ]
+    },
+    "DWH_PACKING_REPORT": {
+      "description": "Stores packing and assembly quantities for completed products by Line, Job, Part (Cone, Cup), Assembly, Cone, Cup, Shift, and Shift Date.",
+      "source": {
+        "object": "dbo.DWH_PACKING_REPORT",
+        "type": "table"
+      },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [{ "action": "read" }]
+        }
+      ]
+    }
+  }
 }
