@@ -48,9 +48,9 @@
   },
   "entities": {
     "DWH_PRODUCTION_REPORT": {
-      "description": "Stores planned and actual production quantities by Division (TRBJ, Roller), Area, Line, Job, Part (Cone, Cup, Roller), Shift (Shift A, Shift B, Shift C), and Shift Date.",
+      "description": "Stores planned and actual production quantities for NBC_TRBJ by Division (TRBJ, Roller), Area, Line, Job, Part (Cone, Cup, Roller), Shift (Shift A, Shift B, Shift C), and Shift Date.",
       "source": {
-        "object": "dbo.DWH_PRODUCTION_REPORT",
+        "object": "NBC_TRBJ.DWH_PRODUCTION_REPORT",
         "type": "table"
       },
       "rest": { "enabled": true },
@@ -64,9 +64,9 @@
       ]
     },
     "DWH_LOSS_REPORT": {
-      "description": "Stores machine loss/downtime information including Division, Area, Line, Machine, Part, LossType -> L1Loss -> L2Loss hierarchy, LossTime duration, Corrective Action, Remarks, Start Time, End Time, Shift, and Shift Date.",
+      "description": "Stores machine loss/downtime information for NBC_TRBJ including Division, Area, Line, Machine, Part, LossType -> L1Loss -> L2Loss hierarchy, LossTime duration, Corrective Action, Remarks, Start Time, End Time, Shift, and Shift Date.",
       "source": {
-        "object": "dbo.DWH_LOSS_REPORT",
+        "object": "NBC_TRBJ.DWH_LOSS_REPORT",
         "type": "table"
       },
       "rest": { "enabled": true },
@@ -80,9 +80,9 @@
       ]
     },
     "DWH_REJECTION_REPORT": {
-      "description": "Stores rejected production quantities by Area, MachineName, Job, Part, Category, Shift, Shift Date, and TotalQuantity.",
+      "description": "Stores rejected production quantities for NBC_TRBJ by Area, MachineName, Job, Part, Category, Shift, Shift Date, and TotalQuantity.",
       "source": {
-        "object": "dbo.DWH_REJECTION_REPORT",
+        "object": "NBC_TRBJ.DWH_REJECTION_REPORT",
         "type": "table"
       },
       "rest": { "enabled": true },
@@ -95,10 +95,10 @@
         }
       ]
     },
-    "DWH_PACKING_REPORT": {
-      "description": "Stores packing and assembly quantities for completed products by Line, Job, Part (Cone, Cup), Assembly, Cone, Cup, Shift, and Shift Date.",
+    "DWH_PRODUCTION_PACKING": {
+      "description": "Stores packing and assembly quantities for completed products in NBC_TRBJ by Line, Job, Part (Cone, Cup), Assembly, Cone, Cup, Shift, and Shift Date.",
       "source": {
-        "object": "dbo.DWH_PACKING_REPORT",
+        "object": "NBC_TRBJ.DWH_PRODUCTION_PACKING",
         "type": "table"
       },
       "rest": { "enabled": true },
