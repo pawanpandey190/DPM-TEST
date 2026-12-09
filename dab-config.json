@@ -21,7 +21,7 @@
     "mcp": {
       "enabled": true,
       "path": "/mcp",
-      "description": "Manufacturing Data Warehouse for Production, Loss, Rejection, and Packing KPIs. Divisions: TRBJ (Parts: Cone, Cup) and Roller (Part: Roller). Shifts: Shift A, Shift B, Shift C.",
+      "description": "NBC Manufacturing & ESG Data Warehouse across 7 schemas: NBC_BAGRU, NBC_BBJ, NBC_NEWAI, NBC_RBJ, NBC_SAVLI, NBC_TRBJ (Production, Loss, Rejection, Packing, OEE, Master data) and NBC_SUGAM (Scope 1, 2, 3 ESG & Carbon Emission reports). With 88 tables, call describe_entities with nameOnly=true first, then describe_entities with specific entities[].",
       "allowed-hosts": [
         "dab-mcp-server"
       ],
@@ -47,69 +47,709 @@
     }
   },
   "entities": {
-    "DWH_PRODUCTION_REPORT": {
-      "description": "Stores planned and actual production quantities for NBC_TRBJ by Division (TRBJ, Roller), Area, Line, Job, Part (Cone, Cup, Roller), Shift (Shift A, Shift B, Shift C), and Shift Date.",
-      "source": {
-        "object": "NBC_TRBJ.DWH_PRODUCTION_REPORT",
-        "type": "table"
-      },
+    "NBC_BAGRU_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_LOSS_REPORT", "type": "table" },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [{ "action": "read" }]
-        }
-      ]
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
     },
-    "DWH_LOSS_REPORT": {
-      "description": "Stores machine loss/downtime information for NBC_TRBJ including Division, Area, Line, Machine, Part, LossType -> L1Loss -> L2Loss hierarchy, LossTime duration, Corrective Action, Remarks, Start Time, End Time, Shift, and Shift Date.",
-      "source": {
-        "object": "NBC_TRBJ.DWH_LOSS_REPORT",
-        "type": "table"
-      },
+    "NBC_BAGRU_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_MASTER_LINE_MACHINE", "type": "table" },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [{ "action": "read" }]
-        }
-      ]
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
     },
-    "DWH_REJECTION_REPORT": {
-      "description": "Stores rejected production quantities for NBC_TRBJ by Area, MachineName, Job, Part, Category, Shift, Shift Date, and TotalQuantity.",
-      "source": {
-        "object": "NBC_TRBJ.DWH_REJECTION_REPORT",
-        "type": "table"
-      },
+    "NBC_BAGRU_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_MASTER_MACHINE_LIST", "type": "table" },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [{ "action": "read" }]
-        }
-      ]
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
     },
-    "DWH_PRODUCTION_PACKING": {
-      "description": "Stores packing and assembly quantities for completed products in NBC_TRBJ by Line, Job, Part (Cone, Cup), Assembly, Cone, Cup, Shift, and Shift Date.",
-      "source": {
-        "object": "NBC_TRBJ.DWH_PRODUCTION_PACKING",
-        "type": "table"
-      },
+    "NBC_BAGRU_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_MASTER_PART_AREA_MAP", "type": "table" },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [{ "action": "read" }]
-        }
-      ]
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BAGRU_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BAGRU_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BAGRU_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BAGRU_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BAGRU_stream": {
+      "description": "stream table in schema NBC_BAGRU.",
+      "source": { "object": "NBC_BAGRU.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_LOSS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_MASTER_LINE_MACHINE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_MASTER_MACHINE_LIST", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_MASTER_PART_AREA_MAP", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_PRODUCTION_REMARKS": {
+      "description": "DWH_PRODUCTION_REMARKS table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_PRODUCTION_REMARKS", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_HMS_FaceOD_DPM": {
+      "description": "HMS_FaceOD_DPM table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.HMS_FaceOD_DPM", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_HMS_HeatTreatment_DPM": {
+      "description": "HMS_HeatTreatment_DPM table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.HMS_HeatTreatment_DPM", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_HourlyMonitoring_DPM": {
+      "description": "HourlyMonitoring_DPM table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.HourlyMonitoring_DPM", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_mArea": {
+      "description": "mArea table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.mArea", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_mLine": {
+      "description": "mLine table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.mLine", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_mPlant": {
+      "description": "mPlant table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.mPlant", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_mShift": {
+      "description": "mShift table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.mShift", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_mShop": {
+      "description": "mShop table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.mShop", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_ShiftHandoverComment_DPM": {
+      "description": "ShiftHandoverComment_DPM table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.ShiftHandoverComment_DPM", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_BBJ_stream": {
+      "description": "stream table in schema NBC_BBJ.",
+      "source": { "object": "NBC_BBJ.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_LOSS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_MASTER_LINE_MACHINE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_MASTER_MACHINE_LIST", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_MASTER_PART_AREA_MAP", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_NEWAI_stream": {
+      "description": "stream table in schema NBC_NEWAI.",
+      "source": { "object": "NBC_NEWAI.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_LOSS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_MASTER_LINE_MACHINE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_MASTER_MACHINE_LIST", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_MASTER_PART_AREA_MAP", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_RBJ_stream": {
+      "description": "stream table in schema NBC_RBJ.",
+      "source": { "object": "NBC_RBJ.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_LOSS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_MASTER_LINE_MACHINE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_MASTER_MACHINE_LIST", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_MASTER_PART_AREA_MAP", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_MONTHLY_TARGET": {
+      "description": "DWH_MONTHLY_TARGET table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_MONTHLY_TARGET", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_PACKING_DAY_TARGET": {
+      "description": "DWH_PACKING_DAY_TARGET table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_PACKING_DAY_TARGET", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_PRODUCTION_PACKING": {
+      "description": "DWH_PRODUCTION_PACKING table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_PRODUCTION_PACKING", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_PRODUCTION_SHIFT_HANDOVER_REPORT": {
+      "description": "DWH_PRODUCTION_SHIFT_HANDOVER_REPORT table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_PRODUCTION_SHIFT_HANDOVER_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_DWH_TARGET_OEE": {
+      "description": "DWH_TARGET_OEE table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.DWH_TARGET_OEE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SAVLI_stream": {
+      "description": "stream table in schema NBC_SAVLI.",
+      "source": { "object": "NBC_SAVLI.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_ACETYLENE_EMISSION_REPORT": {
+      "description": "SCOPE1_ACETYLENE_EMISSION_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_ACETYLENE_EMISSION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT": {
+      "description": "SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_FIRE_EXTINGUISHER_REPORT": {
+      "description": "SCOPE1_FIRE_EXTINGUISHER_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_FIRE_EXTINGUISHER_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_HSD_CARBON_EMISSION_REPORT": {
+      "description": "SCOPE1_HSD_CARBON_EMISSION_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_HSD_CARBON_EMISSION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_LPG_CARBON_EMISSION_REPORT": {
+      "description": "SCOPE1_LPG_CARBON_EMISSION_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_LPG_CARBON_EMISSION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE1_REFRIGERANT_GAS_REPORT": {
+      "description": "SCOPE1_REFRIGERANT_GAS_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE1_REFRIGERANT_GAS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE2_PURCHASED_ELECTRICITY_REPORT": {
+      "description": "SCOPE2_PURCHASED_ELECTRICITY_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE2_PURCHASED_ELECTRICITY_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT": {
+      "description": "SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_CAPITAL_GOODS_REPORT": {
+      "description": "SCOPE3_CAPITAL_GOODS_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_CAPITAL_GOODS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT": {
+      "description": "SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_PURCHASED_GOODS_REPORT": {
+      "description": "SCOPE3_PURCHASED_GOODS_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_PURCHASED_GOODS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_STP_ETP_WASTE_REPORT": {
+      "description": "SCOPE3_STP_ETP_WASTE_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_STP_ETP_WASTE_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_WASTE_GENERATION_REPORT": {
+      "description": "SCOPE3_WASTE_GENERATION_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_GENERATION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_SCOPE3_WASTE_TRANSPORTATION_REPORT": {
+      "description": "SCOPE3_WASTE_TRANSPORTATION_REPORT table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_TRANSPORTATION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_SUGAM_TARGET_DATE": {
+      "description": "TARGET_DATE table in schema NBC_SUGAM.",
+      "source": { "object": "NBC_SUGAM.TARGET_DATE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_LOSS_REPORT": {
+      "description": "DWH_LOSS_REPORT table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_LOSS_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_MASTER_LINE_MACHINE": {
+      "description": "DWH_MASTER_LINE_MACHINE table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_MASTER_LINE_MACHINE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_MASTER_MACHINE_LIST": {
+      "description": "DWH_MASTER_MACHINE_LIST table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_MASTER_MACHINE_LIST", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_MASTER_PART_AREA_MAP": {
+      "description": "DWH_MASTER_PART_AREA_MAP table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_MASTER_PART_AREA_MAP", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_MASTER_SHIFT": {
+      "description": "DWH_MASTER_SHIFT table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_MASTER_SHIFT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_PRODUCTION_PACKING": {
+      "description": "DWH_PRODUCTION_PACKING table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_PRODUCTION_PACKING", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_PRODUCTION_REMARKS": {
+      "description": "DWH_PRODUCTION_REMARKS table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_PRODUCTION_REMARKS", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_PRODUCTION_REPORT": {
+      "description": "DWH_PRODUCTION_REPORT table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_PRODUCTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_PRODUCTION_SHIFT_HANDOVER_REPORT": {
+      "description": "DWH_PRODUCTION_SHIFT_HANDOVER_REPORT table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_PRODUCTION_SHIFT_HANDOVER_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_QUANTITY_REASON": {
+      "description": "DWH_QUANTITY_REASON table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_QUANTITY_REASON", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_REJECTION_REPORT": {
+      "description": "DWH_REJECTION_REPORT table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_REJECTION_REPORT", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_DWH_TARGET_OEE": {
+      "description": "DWH_TARGET_OEE table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.DWH_TARGET_OEE", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "NBC_TRBJ_stream": {
+      "description": "stream table in schema NBC_TRBJ.",
+      "source": { "object": "NBC_TRBJ.stream", "type": "table" },
+      "rest": { "enabled": true },
+      "graphql": { "enabled": true },
+      "mcp": true,
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
     }
   }
 }
