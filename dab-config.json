@@ -153,7 +153,7 @@
     },
     "NBC_BBJ_DWH_MASTER_SHIFT": {
       "description": "DWH_MASTER_SHIFT table in schema NBC_BBJ.",
-      "source": { "object": "NBC_BBJ.DWH_MASTER_SHIFT", "type": "table" },
+      "source": { "object": "NBC_BBJ.DWH_MASTER_SHIFT", "type": "table", "key-fields": ["ShiftDate"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -265,7 +265,7 @@
     },
     "NBC_BBJ_stream": {
       "description": "stream table in schema NBC_BBJ.",
-      "source": { "object": "NBC_BBJ.stream", "type": "table" },
+      "source": { "object": "NBC_BBJ.stream", "type": "table", "key-fields": ["entry_id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -409,7 +409,7 @@
     },
     "NBC_RBJ_stream": {
       "description": "stream table in schema NBC_RBJ.",
-      "source": { "object": "NBC_RBJ.stream", "type": "table" },
+      "source": { "object": "NBC_RBJ.stream", "type": "table", "key-fields": ["entry_id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -417,7 +417,7 @@
     },
     "NBC_SAVLI_DWH_LOSS_REPORT": {
       "description": "DWH_LOSS_REPORT table in schema NBC_SAVLI.",
-      "source": { "object": "NBC_SAVLI.DWH_LOSS_REPORT", "type": "table" },
+      "source": { "object": "NBC_SAVLI.DWH_LOSS_REPORT", "type": "table", "key-fields": ["EntryId"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -449,7 +449,7 @@
     },
     "NBC_SAVLI_DWH_MASTER_SHIFT": {
       "description": "DWH_MASTER_SHIFT table in schema NBC_SAVLI.",
-      "source": { "object": "NBC_SAVLI.DWH_MASTER_SHIFT", "type": "table" },
+      "source": { "object": "NBC_SAVLI.DWH_MASTER_SHIFT", "type": "table", "key-fields": ["ShiftDate"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -457,7 +457,7 @@
     },
     "NBC_SAVLI_DWH_MONTHLY_TARGET": {
       "description": "DWH_MONTHLY_TARGET table in schema NBC_SAVLI.",
-      "source": { "object": "NBC_SAVLI.DWH_MONTHLY_TARGET", "type": "table" },
+      "source": { "object": "NBC_SAVLI.DWH_MONTHLY_TARGET", "type": "table", "key-fields": ["EntryId"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -465,7 +465,7 @@
     },
     "NBC_SAVLI_DWH_PACKING_DAY_TARGET": {
       "description": "DWH_PACKING_DAY_TARGET table in schema NBC_SAVLI.",
-      "source": { "object": "NBC_SAVLI.DWH_PACKING_DAY_TARGET", "type": "table" },
+      "source": { "object": "NBC_SAVLI.DWH_PACKING_DAY_TARGET", "type": "table", "key-fields": ["EntryId"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -513,7 +513,7 @@
     },
     "NBC_SAVLI_DWH_TARGET_OEE": {
       "description": "DWH_TARGET_OEE table in schema NBC_SAVLI.",
-      "source": { "object": "NBC_SAVLI.DWH_TARGET_OEE", "type": "table" },
+      "source": { "object": "NBC_SAVLI.DWH_TARGET_OEE", "type": "table", "key-fields": ["EntryId"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -529,7 +529,7 @@
     },
     "NBC_SUGAM_SCOPE1_ACETYLENE_EMISSION_REPORT": {
       "description": "SCOPE1_ACETYLENE_EMISSION_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_ACETYLENE_EMISSION_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_ACETYLENE_EMISSION_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -537,7 +537,7 @@
     },
     "NBC_SUGAM_SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT": {
       "description": "SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_COMPANY_VEHICLE_COMMUTE_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -545,7 +545,7 @@
     },
     "NBC_SUGAM_SCOPE1_FIRE_EXTINGUISHER_REPORT": {
       "description": "SCOPE1_FIRE_EXTINGUISHER_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_FIRE_EXTINGUISHER_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_FIRE_EXTINGUISHER_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -553,7 +553,7 @@
     },
     "NBC_SUGAM_SCOPE1_HSD_CARBON_EMISSION_REPORT": {
       "description": "SCOPE1_HSD_CARBON_EMISSION_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_HSD_CARBON_EMISSION_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_HSD_CARBON_EMISSION_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -561,7 +561,7 @@
     },
     "NBC_SUGAM_SCOPE1_LPG_CARBON_EMISSION_REPORT": {
       "description": "SCOPE1_LPG_CARBON_EMISSION_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_LPG_CARBON_EMISSION_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_LPG_CARBON_EMISSION_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -569,7 +569,7 @@
     },
     "NBC_SUGAM_SCOPE1_REFRIGERANT_GAS_REPORT": {
       "description": "SCOPE1_REFRIGERANT_GAS_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE1_REFRIGERANT_GAS_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE1_REFRIGERANT_GAS_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -577,7 +577,7 @@
     },
     "NBC_SUGAM_SCOPE2_PURCHASED_ELECTRICITY_REPORT": {
       "description": "SCOPE2_PURCHASED_ELECTRICITY_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE2_PURCHASED_ELECTRICITY_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE2_PURCHASED_ELECTRICITY_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -585,7 +585,7 @@
     },
     "NBC_SUGAM_SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT": {
       "description": "SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_BUSINESS_TRAVEL_COMMUTE_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -593,7 +593,7 @@
     },
     "NBC_SUGAM_SCOPE3_CAPITAL_GOODS_REPORT": {
       "description": "SCOPE3_CAPITAL_GOODS_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_CAPITAL_GOODS_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_CAPITAL_GOODS_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -601,7 +601,7 @@
     },
     "NBC_SUGAM_SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT": {
       "description": "SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_EMPLOYEE_TRAVEL_COMMUTE_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -609,7 +609,7 @@
     },
     "NBC_SUGAM_SCOPE3_PURCHASED_GOODS_REPORT": {
       "description": "SCOPE3_PURCHASED_GOODS_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_PURCHASED_GOODS_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_PURCHASED_GOODS_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -617,7 +617,7 @@
     },
     "NBC_SUGAM_SCOPE3_STP_ETP_WASTE_REPORT": {
       "description": "SCOPE3_STP_ETP_WASTE_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_STP_ETP_WASTE_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_STP_ETP_WASTE_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -625,7 +625,7 @@
     },
     "NBC_SUGAM_SCOPE3_WASTE_GENERATION_REPORT": {
       "description": "SCOPE3_WASTE_GENERATION_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_GENERATION_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_GENERATION_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -633,7 +633,7 @@
     },
     "NBC_SUGAM_SCOPE3_WASTE_TRANSPORTATION_REPORT": {
       "description": "SCOPE3_WASTE_TRANSPORTATION_REPORT table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_TRANSPORTATION_REPORT", "type": "table" },
+      "source": { "object": "NBC_SUGAM.SCOPE3_WASTE_TRANSPORTATION_REPORT", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -641,7 +641,7 @@
     },
     "NBC_SUGAM_TARGET_DATE": {
       "description": "TARGET_DATE table in schema NBC_SUGAM.",
-      "source": { "object": "NBC_SUGAM.TARGET_DATE", "type": "table" },
+      "source": { "object": "NBC_SUGAM.TARGET_DATE", "type": "table", "key-fields": ["Id"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
@@ -737,7 +737,7 @@
     },
     "NBC_TRBJ_DWH_TARGET_OEE": {
       "description": "DWH_TARGET_OEE table in schema NBC_TRBJ.",
-      "source": { "object": "NBC_TRBJ.DWH_TARGET_OEE", "type": "table" },
+      "source": { "object": "NBC_TRBJ.DWH_TARGET_OEE", "type": "table", "key-fields": ["Line"] },
       "rest": { "enabled": true },
       "graphql": { "enabled": true },
       "mcp": true,
